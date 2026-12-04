@@ -7,6 +7,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: unzip -q DoorbinYar-v3.0.0-stage1.zip -d project
+      - name: Download Vazirmatn font
+        run: |
+          D=project/app/src/main/assets/fonts
+          mkdir -p $D
+          for w in Regular Medium Bold; do
+            curl -fsSL --retry 3 "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf/Vazirmatn-$w.ttf" -o "$D/Vazirmatn-$w.ttf" \
+            || curl -fsSL --retry 3 "https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/fonts/ttf/Vazirmatn-$w.ttf" -o "$D/Vazirmatn-$w.ttf" \
+            || rm -f "$D/Vazirmatn-$w.ttf"
+          done
+          find $D -type f -size -50k -delete
+          ls -la $D
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
